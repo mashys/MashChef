@@ -1,3 +1,5 @@
+from decimal import Decimal
+
 from django.db import models
 
 
@@ -11,7 +13,10 @@ class PantryItem(models.Model):
         ordering = ['name']
 
     def __str__(self):
-        amount = f'{self.quantity} {self.unit}'.strip()
+        quantity = f'{Decimal(str(self.quantity)):f}'
+        if '.' in quantity:
+            quantity = quantity.rstrip('0').rstrip('.')
+        amount = f'{quantity} {self.unit or ""}'.strip()
         return f'{self.name} ({amount})'
 
 
