@@ -1,0 +1,107 @@
+[
+  {
+    "fdcId": 171077,
+    "description": "Chicken, broiler or fryers, breast, skinless, boneless, meat only, raw",
+    "dataType": "SR Legacy",
+    "foodNutrients": [
+      {
+        "number": "204",
+        "name": "Total lipid (fat)",
+        "unitName": "G",
+        "amount": 2.62
+      },
+      {
+        "number": "208",
+        "name": "Energy",
+        "unitName": "KCAL",
+        "amount": 120
+      },
+      {
+        "number": "268",
+        "name": "Energy",
+        "unitName": "kJ",
+        "amount": 501
+      },
+      {
+        "number": "203",
+        "name": "Protein",
+        "unitName": "G",
+        "amount": 22.5
+      },
+      {
+        "number": "205",
+        "name": "Carbohydrate, by difference",
+        "unitName": "G",
+        "amount": 0.0
+      }
+    ]
+  },
+  {
+    "fdcId": 2759004,
+    "description": "Lunchmeat, chicken breast, sliced",
+    "dataType": "Foundation",
+    "foodNutrients": [
+      {
+        "number": "204",
+        "name": "Total lipid (fat)",
+        "unitName": "G",
+        "amount": 2.46
+      },
+      {
+        "number": "203",
+        "name": "Protein",
+        "unitName": "G",
+        "amount": 16.4
+      },
+      {
+        "number": "205",
+        "name": "Carbohydrate, by difference",
+        "unitName": "G",
+        "amount": 3.1
+      },
+      {
+        "number": "957",
+        "name": "Energy (Atwater General Factors)",
+        "unitName": "KCAL",
+        "amount": 100
+      }
+    ]
+  },
+  {
+    "fdcId": 174277,
+    "description": "Soy sauce made from soy and wheat (shoyu)",
+    "dataType": "SR Legacy",
+    "foodNutrients": [
+      {
+        "number": "204",
+        "name": "Total lipid (fat)",
+        "unitName": "G",
+        "amount": 0.57
+      },
+      {
+        "number": "205",
+        "name": "Carbohydrate, by difference",
+        "unitName": "G",
+        "amount": 4.93
+      },
+      {
+        "number": "268",
+        "name": "Energy",
+        "unitName": "kJ",
+        "amount": 222
+      },
+      {
+        "number": "203",
+        "name": "Protein",
+        "unitName": "G",
+        "amount": 8.14
+      },
+      {
+        "number": "208",
+        "name": "Energy",
+        "unitName": "KCAL",
+        "amount": 53.0
+      }
+    ]
+  }
+]

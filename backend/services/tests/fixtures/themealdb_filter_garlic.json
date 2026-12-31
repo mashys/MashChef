@@ -1,0 +1,53 @@
+{
+  "meals": [
+    {
+      "strMeal": "Acaraje black-eyed pea fritters with shrimp filling",
+      "strMealThumb": "https://www.themealdb.com/images/media/meals/dxs5t71782678369.jpg",
+      "idMeal": "53483",
+      "strArea": null,
+      "strCountry": "Brazil"
+    },
+    {
+      "strMeal": "Air Fryer Egg Rolls",
+      "strMealThumb": "https://www.themealdb.com/images/media/meals/grhn401765687086.jpg",
+      "idMeal": "53373",
+      "strArea": "Chinese",
+      "strCountry": "China"
+    },
+    {
+      "strMeal": "Belgian Waterzooi Chicken",
+      "strMealThumb": "https://www.themealdb.com/images/media/meals/nmxec11782498644.jpg",
+      "idMeal": "53466",
+      "strArea": null,
+      "strCountry": "Belgium"
+    },
+    {
+      "strMeal": "Chicken and Potato Roti",
+      "strMealThumb": "https://www.themealdb.com/images/media/meals/mp9z0i1782238092.jpg",
+      "idMeal": "53459",
+      "strArea": null,
+      "strCountry": "Barbados"
+    },
+    {
+      "strMeal": "Chicken Fajita Mac and Cheese",
+      "strMealThumb": "https://www.themealdb.com/images/media/meals/qrqywr1503066605.jpg",
+      "idMeal": "52818",
+      "strArea": "United States",
+      "strCountry": "United States"
+    },
+    {
+      "strMeal": "Chicken Shawarma with homemade garlic herb yoghurt sauce",
+      "strMealThumb": "https://www.themealdb.com/images/media/meals/hcg6l91763596970.jpg",
+      "idMeal": "53218",
+      "strArea": "Saudi Arabian",
+      "strCountry": "Saudi Arabia"
+    },
+    {
+      "strMeal": "General Tsos Chicken",
+      "strMealThumb": "https://www.themealdb.com/images/media/meals/1529444113.jpg",
+      "idMeal": "52951",
+      "strArea": "Chinese",
+      "strCountry": "China"
+    }
+  ]
+}

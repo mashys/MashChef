@@ -1,0 +1,22 @@
+{
+  "meals": [
+    {
+      "idMeal": " 90001 ",
+      "strMeal": "  Test &amp; Meal  ",
+      "strCategory": null,
+      "strArea": "  Testland ",
+      "strInstructions": "  First step.<br>Second step.  \r\n\r\n\r\nThird &amp; final step.\r\n",
+      "strIngredient1": "  Chicken  ",
+      "strMeasure1": " 200 g ",
+      "strIngredient2": null,
+      "strMeasure2": "1 cup",
+      "strIngredient3": "",
+      "strMeasure3": "",
+      "strIngredient4": "   ",
+      "strMeasure4": "2 tbsp",
+      "strIngredient5": "Garlic",
+      "strMeasure5": null,
+      "strIngredient6": "Salt"
+    }
+  ]
+}

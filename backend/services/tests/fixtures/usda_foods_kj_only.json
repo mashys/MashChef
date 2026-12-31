@@ -1,0 +1,33 @@
+[
+  {
+    "fdcId": 999001,
+    "description": "Crafted kJ-only test food",
+    "dataType": "Foundation",
+    "foodNutrients": [
+      {
+        "number": "268",
+        "name": "Energy",
+        "unitName": "kJ",
+        "amount": 800.0
+      },
+      {
+        "number": "203",
+        "name": "Protein",
+        "unitName": "G",
+        "amount": 5.0
+      },
+      {
+        "number": "204",
+        "name": "Total lipid (fat)",
+        "unitName": "G",
+        "amount": 2.0
+      },
+      {
+        "number": "205",
+        "name": "Carbohydrate, by difference",
+        "unitName": "G",
+        "amount": 10.0
+      }
+    ]
+  }
+]
