@@ -1,6 +1,6 @@
 # AGENTS.md
 
-Full project spec lives in `docs/spec.md` — read it when needed for a milestone.
+Full project spec lives in `docs/spec.md` — read it when needed for a milestone. Progress log and session handoff notes live in `docs/notes.md` — read it at the start of each new milestone chat.
 
 ## Core Rules
 - Stack: Python 3.11+, Django + DRF, React.
@@ -19,4 +19,4 @@ Full project spec lives in `docs/spec.md` — read it when needed for a mileston
 - Never commit `.env` or real keys.
 
 ## Current Active Milestone
-- Milestone 1: Backend Setup.
+- Milestone 2: Data Services. (Milestone 1: Backend Setup is complete — see `docs/notes.md`.)
