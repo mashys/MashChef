@@ -19,4 +19,4 @@ Full project spec lives in `docs/spec.md` — read it when needed for a mileston
 - Never commit `.env` or real keys.
 
 ## Current Active Milestone
-- Milestone 2: Data Services. (Milestone 1: Backend Setup is complete — see `docs/notes.md`.)
+- Milestone 3: Single Agent Loop. (Milestone 2: Data Services is complete — see `docs/notes.md`.)
