@@ -35,7 +35,7 @@ All work is committed and pushed. Commits on `main`:
 
 - `.gitignore` — ignores `.venv/`, `.env`/`.env.*` (except `!.env.example`), `db.sqlite3`, `__pycache__/`, `staticfiles/`.
 - `.env.example` — committed placeholders for `LLM_BASE_URL`, `LLM_API_KEY` (placeholder `local`), `LLM_MODEL`, `USDA_API_KEY`.
-- `.env` — local copy of the example, still placeholder values (no real keys yet); git-ignored.
+- `.env` — local copy of the example; git-ignored. The real `USDA_API_KEY` is set there and works live; LLM keys remain placeholders until M3.
 - `.opencode/agents/reviewer.md` — custom read-only **reviewer** subagent (committed). It can only run `git status *` / `git diff *` shell commands and cannot run tests or edit files.
 - `backend/requirements.txt` — at M1 pinned `Django==6.1.4` only (M2 added `httpx` and `python-dotenv`; see below).
 - `backend/manage.py` and `backend/config/` — Django project:
@@ -137,7 +137,8 @@ Commits on `main`:
 - `manage.py check`: no issues. `makemigrations --check --dry-run`: no changes.
 - Live smoke checks (manual, network):
   - TheMealDB: search for `["chicken breast", "garlic"]` returned 3 candidates; 2 matched both; recipe `53466` returned 15 ingredients and 14 instruction lines.
-  - USDA FDC with public `DEMO_KEY`: `search_foods("chicken breast")` returned `2759004` (100.0 kcal) and `171515` (263.0 kcal); batch `get_foods([171077, 2759004, 174277])` returned clean per-100 g nutrients; `USDAClient()` with the placeholder `.env` failed fast with `USDAConfigError`.
+  - USDA FDC with public `DEMO_KEY`: `search_foods("chicken breast")` returned `2759004` (100.0 kcal) and `171515` (263.0 kcal); batch `get_foods([171077, 2759004, 174277])` returned clean per-100 g nutrients.
+  - Local `.env`: `USDAClient()` with the real `USDA_API_KEY` initialized successfully and a live `search_foods("chicken breast", page_size=1)` returned `2759004` (100.0 kcal). (Placeholder keys still fail fast with `USDAConfigError`, covered by tests.)
 - Reviewer subagent: **Approved** — no critical issues, security concerns, or spec violations. Folded in the low-risk review fixes before commit: explicit tests + docs that USDA errors (`USDARateLimitError`, `USDAConfigError`) propagate without partial cache writes; TheMealDB `search_by_ingredients` rejects bare strings/bytes with `TypeError`; non-finite float overflow guard in `_clean_food_nutrients`; `lookup_nutrition` rejects Mapping input; extra tests for duplicate ingredient names, two names sharing an FDC ID (batch dedupe), overflowing macros, and missing-key propagation. Deferred suggestions are listed under Open minor items.
 - No model or migration changes in M2; local dev DB sample data untouched.
 
@@ -182,7 +183,7 @@ Rules to honor (spec §5, §7, §10 + AGENTS.md):
 - `TheMealDBClient`: `filter_by_ingredient`, `search_by_ingredients`, `get_recipe`.
 - `diff_ingredients(recipe_ingredients, pantry_items)`.
 - `lookup_nutrition(names, client=None)` and `calculate_recipe_nutrition(ingredients, servings=..., client=...)`.
-- Note: local `.env` still has the USDA key placeholder, so the default `USDAClient()` will fail fast on live USDA calls until a real free api.data.gov key is added (tests inject fakes/mocks and need no key).
+- Note: the real `USDA_API_KEY` is set in local `.env` and `USDAClient()` works live (verified); tests still inject fakes/mocks and need no key or network.
 
 ## Later milestones (quick reminder)
 
@@ -192,7 +193,7 @@ Rules to honor (spec §5, §7, §10 + AGENTS.md):
 
 ## Open minor items
 
-- Real `USDA_API_KEY` is not set yet: local `.env` still has placeholder `your-usda-api-key-here`. Tests need no key; live API calls need a free api.data.gov key.
+- Local `.env` has a real `USDA_API_KEY` set (git-ignored, never commit it). LLM `.env` values (`LLM_BASE_URL`, `LLM_API_KEY`, `LLM_MODEL`) are still placeholders until M3.
 - `usda.py` parses numeric `Retry-After` values only; HTTP-date `Retry-After` and `X-RateLimit-*` headers are not parsed/exposed yet (optional follow-up for smarter backoff in M3/M4).
 - `nutrition.py` totals/per-serving values are `Decimal` (not JSON-ready) — M3/M5 must convert/round before putting them in MCP/API/JSONField output. The module also imports `NutritionCache` at import time, so a standalone M3 script must configure Django (`DJANGO_SETTINGS_MODULE=config.settings; django.setup()`) before importing it.
 - Local `.gitignore` has an uncommitted edit adding `.vscode/settings.json` (left untouched by the milestone wrap-up).
