@@ -86,6 +86,8 @@ class TheMealDBClient:
 
         if isinstance(limit, bool) or not isinstance(limit, int) or limit < 1:
             raise ValueError('limit must be an integer of at least 1')
+        if ingredients is None or isinstance(ingredients, (str, bytes)):
+            raise TypeError('ingredients must be an iterable of strings')
 
         queries: dict[str, str] = {}
         for ingredient in ingredients:

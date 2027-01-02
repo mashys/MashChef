@@ -210,6 +210,10 @@ class TheMealDBSearchTests(SimpleTestCase):
                         client.search_by_ingredients(['garlic'], limit=limit)
             with self.assertRaises(TypeError):
                 client.search_by_ingredients(['garlic', None])
+            for ingredients in ('garlic', b'garlic', None):
+                with self.subTest(ingredients=ingredients):
+                    with self.assertRaises(TypeError):
+                        client.search_by_ingredients(ingredients)
 
 
 class TheMealDBRecipeTests(SimpleTestCase):
